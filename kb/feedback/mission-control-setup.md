@@ -12,6 +12,8 @@ Use a disposable Git repository and a fresh instance for these checks.
 
 ## 1. A new product fails its first strict check
 
+Tracked in [Mission Control #219](https://github.com/moonrockz/mission-control/issues/219).
+
 Run the following in an empty repository with 0.16.0.
 
 ```sh
@@ -37,6 +39,8 @@ must never duplicate the entry.
 
 ## 2. A working Markdown link can still leave a page unindexed
 
+Tracked in [Mission Control #220](https://github.com/moonrockz/mission-control/issues/220).
+
 Replace that list item with a plain paragraph linking to the same page.
 Run the strict check again. The link resolves, but the warning says no index
 links to the page. Only a bullet starting with the link counts as an entry.
@@ -46,6 +50,8 @@ explains the required list format and suggests a copyable entry with the
 correct relative path. Applying it clears the warning.
 
 ## 3. Getting started depends on the installed version
+
+Tracked in [Mission Control #221](https://github.com/moonrockz/mission-control/issues/221).
 
 In 0.16.0, `mission-control setup --help` reports an unknown command.
 The development build offers guided setup, detects the existing product and
