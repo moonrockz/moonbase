@@ -1,0 +1,10 @@
+[tools]
+"github:moonrockz/mission-control" = "0.16.0"
+
+[tasks.check]
+description = "Check the Moonbase knowledge bundle and dictionary"
+run = [
+  "mission-control kb validate kb --strict",
+  "mission-control dictionary format --check",
+  "mission-control dictionary audit README.md kb templates",
+]

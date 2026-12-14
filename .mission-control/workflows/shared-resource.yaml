@@ -1,0 +1,63 @@
+workflow: shared-resource
+title: Share a resource
+description: Propose, review and publish material for reuse across Moonrockz projects.
+initial: propose
+stages:
+  - id: propose
+    label: Describe the need and intended readers
+    produces:
+      - kind: proposal
+  - id: review
+    label: Check examples, links and suitability for public use
+    requires:
+      - kind: proposal
+    produces:
+      - kind: check-result
+      - kind: review-verdict
+  - id: publish
+    label: Publish the reviewed resource
+    requires:
+      - kind: check-result
+      - kind: review-verdict
+    produces:
+      - kind: pull-request
+  - id: done
+    label: Published
+transitions:
+  - from: propose
+    to: review
+  - from: review
+    to: publish
+  - from: publish
+    to: done
+tests:
+  - name: successful checks alone do not supply a review
+    stage: publish
+    facts:
+      - kind: check-result
+    expect:
+      requires:
+        check-result: present
+        review-verdict: missing
+  - name: a new revision needs current checks
+    stage: publish
+    facts:
+      - kind: review-verdict
+      - kind: check-result
+        stale: true
+    expect:
+      requires:
+        review-verdict: present
+        check-result: stale
+  - name: the reviewed resource has a pull request
+    stage: publish
+    facts:
+      - kind: check-result
+      - kind: review-verdict
+      - kind: pull-request
+    expect:
+      requires:
+        review-verdict: present
+        check-result: present
+      produces:
+        pull-request: present

@@ -1,0 +1,9 @@
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+<https://github.com/moonrockz/mission-control> a skos:Concept ;
+    skos:definition "The Moonrockz tool that registers repositories, reads product descriptions and checks shared knowledge and workflows."@en ;
+    skos:prefLabel "Mission Control"@en .
+
+<https://github.com/moonrockz/moonbase> a skos:Concept ;
+    skos:definition "The public repository where Moonrockz maintains knowledge and resources shared across its projects."@en ;
+    skos:prefLabel "Moonbase"@en .
