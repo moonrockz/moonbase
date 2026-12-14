@@ -8,11 +8,17 @@ description: Reproduce setup problems and verify improvements.
 
 We set up Moonbase on Windows with Mission Control 0.16.0 and a build of
 [revision e799016](https://github.com/moonrockz/mission-control/commit/e799016a03e6f99d4c5674787a0bcada215e45e5).
+All three findings below were resolved on Mission Control's `main` branch in
+[campaign #222](https://github.com/moonrockz/mission-control/issues/222) and
+[PR #224](https://github.com/moonrockz/mission-control/pull/224)
+([revision d1d7870](https://github.com/moonrockz/mission-control/commit/d1d7870e6bbbd950a890ba88f8ad6854825cf5a9));
+the workarounds still apply to the released 0.16.0 CLI.
 Use a disposable Git repository and a fresh instance for these checks.
 
 ## 1. A new product fails its first strict check
 
-Tracked in [Mission Control #219](https://github.com/moonrockz/mission-control/issues/219).
+Resolved in [Mission Control #219](https://github.com/moonrockz/mission-control/issues/219)
+via [PR #224](https://github.com/moonrockz/mission-control/pull/224).
 
 Run the following in an empty repository with 0.16.0.
 
@@ -39,11 +45,14 @@ must never duplicate the entry.
 
 ## 2. A working Markdown link can still leave a page unindexed
 
-Tracked in [Mission Control #220](https://github.com/moonrockz/mission-control/issues/220).
+Resolved in [Mission Control #220](https://github.com/moonrockz/mission-control/issues/220)
+via [PR #224](https://github.com/moonrockz/mission-control/pull/224).
 
 Replace that list item with a plain paragraph linking to the same page.
-Run the strict check again. The link resolves, but the warning says no index
-links to the page. Only a bullet starting with the link counts as an entry.
+Run the strict check again (`mission-control kb validate kb --strict` in
+Moonbase, which already enables the product profile in `mission-control.toml`).
+The link resolves, but the warning says no index links to the page. Only a
+bullet starting with the link counts as an entry.
 
 **Acceptance check.** When the index contains a prose link, the diagnostic
 explains the required list format and suggests a copyable entry with the
@@ -51,7 +60,8 @@ correct relative path. Applying it clears the warning.
 
 ## 3. Getting started depends on the installed version
 
-Tracked in [Mission Control #221](https://github.com/moonrockz/mission-control/issues/221).
+Resolved in [Mission Control #221](https://github.com/moonrockz/mission-control/issues/221)
+via [PR #224](https://github.com/moonrockz/mission-control/pull/224).
 
 In 0.16.0, `mission-control setup --help` reports an unknown command.
 The development build offers guided setup, detects the existing product and
