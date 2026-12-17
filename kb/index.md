@@ -9,6 +9,10 @@ description: Shared knowledge and reusable resources for Moonrockz.
 - [Where a change belongs](catalog/repositories.md) - Choose a repository for shared material, product code or tooling.
 - [Moonbase](products/moonbase/product.md) - Public knowledge and reusable resources for Moonrockz.
 
+## Plan and verify a change
+
+- [Follow a user journey through delivery](standards/user-journeys.md) - Connect one user goal to design decisions, requirements, examples and test results.
+
 ## Cross-project plans
 
 - [Scala port roadmap](plans/scala-ports.md) - Coordinate Moon-Lander tooling and the Mission Control Scala port for enterprise use.
