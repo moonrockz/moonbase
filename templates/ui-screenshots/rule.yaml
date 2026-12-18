@@ -1,0 +1,28 @@
+pack: pr-evidence
+vocabulary:
+  - key: ui_change
+  - key: screenshot_count
+rules:
+  - name: ui-pr-screenshots
+    description: Show the changed interface in the pull request description.
+    severity: error
+    select: { type: Pull request }
+    rego: |
+      package check
+
+      minimum := 1
+
+      deny contains finding if {
+        fields := input.document.fields
+        fields.ui_change == true
+        actual := object.get(fields, "screenshot_count", 0)
+        actual < minimum
+        finding := {
+          "message": sprintf("UI change has %d screenshot(s), need at least %d.", [actual, minimum]),
+          "hint": "Add a ## Screenshots section to the PR description. Embed a current screenshot with descriptive alt text and explain what changed.",
+        }
+      }
+tests:
+  - fixture: fixtures/prs
+    expect:
+      - { rule: ui-pr-screenshots, path: /missing.md }

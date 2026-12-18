@@ -12,6 +12,7 @@ description: Shared knowledge and reusable resources for Moonrockz.
 ## Plan and verify a change
 
 - [Follow a user journey through delivery](standards/user-journeys.md) - Connect one user goal to design decisions, requirements, examples and test results.
+- [Show UI changes in pull requests](standards/ui-screenshots.md) - Require screenshots for visible changes and configure the software factory check.
 
 ## Cross-project plans
 

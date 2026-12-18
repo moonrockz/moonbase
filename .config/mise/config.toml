@@ -2,9 +2,11 @@
 "github:moonrockz/mission-control" = "0.16.0"
 
 [tasks.check]
-description = "Check the Moonbase knowledge bundle and dictionary"
+description = "Check the Moonbase knowledge bundle, dictionary and screenshot rule"
 run = [
   "mission-control kb validate kb --strict",
+  "mission-control kb rules test templates/ui-screenshots/rule.yaml",
+  "python3 -B templates/ui-screenshots/test_check.py",
   "mission-control dictionary format --check",
   "mission-control dictionary audit README.md kb templates",
 ]

@@ -8,13 +8,14 @@ or [find the repository for your change](kb/catalog/repositories.md).
 | --- | --- |
 | Understand Moonbase's purpose | [Product charter](kb/products/moonbase/product.md) |
 | Contribute a guide or template | [Sharing workflow](kb/standards/shared-resources.md) and [public content policy](kb/policies/public-content.md) |
+| Require screenshots for UI changes | [Setup guide](kb/standards/ui-screenshots.md) and [rule template](templates/ui-screenshots/) |
 | Look up a shared term | [Organization dictionary](.mission-control/dictionary/moonrockz.ttl) |
 | Understand why the website is separate | [Publishing decision](kb/decisions/0001-separate-publishing.md) |
 | Improve Mission Control | [Setup findings](kb/feedback/mission-control-setup.md) and [report template](templates/setup-finding.md) |
 
 ## Check a checkout
 
-With [mise](https://mise.jdx.dev/) installed, review the [tool configuration](.config/mise/config.toml)
+With Python 3 and [mise](https://mise.jdx.dev/) installed, review the [tool configuration](.config/mise/config.toml)
 and run these commands from the repository root.
 
 ```sh
@@ -24,8 +25,10 @@ mise run check
 ```
 
 This runs Mission Control 0.16.0 against the knowledge bundle, including its
-product profile, and checks dictionary formatting and terminology. It does
-not require a running server. To add a page, give it a type, title and
+product profile, checks dictionary formatting and terminology, and tests the
+screenshot rule and its GitHub adapter offline. No server is needed.
+
+To add a page, give it a type, title and
 description, then add a bullet starting with its link in [the index](kb/index.md).
 Match the description in both places.
 
